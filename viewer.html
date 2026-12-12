@@ -1,47 +1,48 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>MacBook Air 13" M5 — USDZ/GLB viewer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<title>MacBook Air 13" M5 — midnight USDZ/GLB viewer</title>
 <style>
-  html,body{margin:0;height:100%;background:#101014;color:#e8e8ea;font:14px/1.4 system-ui,sans-serif}
-  model-viewer{width:100%;height:100%;--poster-color:transparent}
-  .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;
-       padding:8px 14px;background:#101014cc;backdrop-filter:blur(6px)}
-  .bar button{background:#26262c;color:#e8e8ea;border:1px #3a3a42 solid;border-radius:6px;
-       padding:5px 12px;cursor:pointer;font:inherit}
-  .bar button.on{background:#3d6df2;border-color:#3d6df2}
-  .bar span{opacity:.65}
+  html,body{margin:0;height:100%;background:#101114;color:#e8e8ea;
+            font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  #bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;gap:14px;
+       align-items:center;padding:10px 16px;background:#16181cd9;backdrop-filter:blur(6px);
+       border-bottom:1px solid #2a2d33}
+  #bar b{font-weight:600}
+  #bar span{color:#9aa0a8}
+  #bar button{margin-left:auto;background:#262a31;color:#e8e8ea;border:1px solid #3a3f47;
+       border-radius:6px;padding:5px 12px;cursor:pointer}
+  #bar button:hover{background:#31363e}
+  model-viewer{position:absolute;inset:49px 0 0 0;width:100%;height:calc(100% - 49px);
+       background:radial-gradient(120% 90% at 50% 8%,#23262c 0%,#101114 62%)}
+  #hint{position:fixed;bottom:10px;left:16px;color:#7d838c;font-size:12px;z-index:2}
 </style>
+<script type="module" src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
-<model-viewer id="mv" src="macbook-air-13in-midnight.glb" alt="MacBook Air 13-inch M5, midnight"
-  camera-controls auto-rotate rotation-per-second="24deg" shadow-intensity="1"
-  exposure="1.1" environment-image="neutral" tone-mapping="aces"
-  camera-orbit="35deg 65deg 0.62m" min-camera-orbit="0.25m" max-camera-orbit="3m"
-  touch-action="pan-y">
-</model-viewer>
-<div class="bar">
-  <button id="rot" class="on">auto-rotate</button>
-  <button id="open">front</button>
-  <button id="side">side</button>
-  <button id="top">top</button>
-  <button id="iso">iso</button>
-  <span>drag = orbit · wheel = zoom · right-drag = pan</span>
+<div id="bar">
+  <b>MacBook Air 13-inch (M5) — midnight</b>
+  <span>source: Apple USDZ · converted: GLB (glTF 2.0, textures embedded)</span>
+  <button id="spin">auto-rotate: on</button>
 </div>
+<model-viewer id="mv" src="macbook-air-13in-midnight.glb"
+  camera-controls touch-action="pan-y" auto-rotate rotation-per-second="24deg"
+  shadow-intensity="0.7" shadow-softness="0.9" exposure="1.05"
+  environment-image="neutral" tone-mapping="aces" min-camera-orbit="auto auto 0.25m"
+  max-camera-orbit="auto auto 3m" field-of-view="32deg" ar-modes="none">
+</model-viewer>
+<div id="hint">drag = orbit · wheel/pinch = zoom · right-drag = pan · double-click = reset</div>
 <script>
-  const mv = document.getElementById('mv');
-  const rot = document.getElementById('rot');
-  rot.onclick = () => {
+  const mv = document.getElementById('mv'), btn = document.getElementById('spin');
+  btn.onclick = () => {
     mv.autoRotate = !mv.autoRotate;
-    rot.classList.toggle('on', mv.autoRotate);
+    btn.textContent = 'auto-rotate: ' + (mv.autoRotate ? 'on' : 'off');
   };
-  const views = { open:'0deg 78deg 0.55m', side:'90deg 78deg 0.55m', top:'0deg 4deg 0.6m', iso:'35deg 65deg 0.62m' };
-  for (const [id, orbit] of Object.entries(views)) {
-    document.getElementById(id).onclick = () => { mv.cameraOrbit = orbit; mv.autoRotate = false; rot.classList.remove('on'); };
-  }
+  mv.addEventListener('error', e => {
+    document.getElementById('hint').textContent = 'GLB load error: ' + e.detail.type;
+  });
 </script>
 </body>
 </html>

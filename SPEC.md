@@ -1,45 +1,73 @@
-MACBOOK AIR 13-INCH (M5, MIDNIGHT) — MEASURED SPEC SHEET
-Source: Apple official USDZ, mesh-measured. Origin = model center. X = width, Y = depth (front = -Y), Z = up. Units: mm.
+# MacBook Air 13-inch (M5) — measured spec sheet
 
-ENVELOPE
-  Closed footprint (base case):        304.61 W x 215.29 D
-  Closed height (Apple official):       11.30
-  Open envelope (as modeled):          304.61 W x 291.72 D x 205.19 H
-  Lid assembly outer shell:            304.60 W x 203.17 H (tilted, as modeled)
-  Active display area (lit):           290.78 W x 177.69 H (tilted, as modeled)
-  Screen diagonal (Apple official):    345.44 (13.6", 16:10)
+Source geometry: `macbook-air-13in-midnight.usdz` (Apple official download), converted to
+`macbook-air-13in-midnight.glb` / `.obj`. All measurements below are taken from the mesh,
+not from marketing pages. USDZ/GLB units are **meters** (1 unit = 1 m); values are given in mm.
 
-BASE
-  Bottom case slab:                    304.61 W x 215.29 D x 7.06 T   (z -5.21 .. +1.85)
-  Inner tray:                          302.01 W x 213.13 D x 6.23 T
-  Rubber feet plane (lowest point):    z = -7.47
-  Keyboard deck top surface:           z = +1.85 .. +2.10
-  Key well recess:                     275.26 W x 185.95 D
-  Keycaps top plane:                   z = +1.95
-  Trackpad:                            128.53 W x 80.30 D, centered on X, y -102.63 .. -22.33
-  Trackpad surface z:                  +1.04 .. +1.75
+Coordinate system (as exported): origin at the centre of the base, **X = width**,
+**Y = depth** (front edge = −Y, hinge = +Y), **Z = up**. Model is in the *open* pose.
 
-HINGE
-  Hinge barrel:                        300.89 L x 10.60 D x 10.60 H   (y +108.30 .. +112.42, z -1.71 .. +8.89)
-  Hinge axis height above feet plane:  ~11.0
-  Lid open angle as modeled:           ~120 deg from deck
+## Envelope
 
-PORTS (left side, x = -152.3 face; openings measured on mesh)
-  Thunderbolt/USB-C #1:                8.61 W x 2.77 H opening, y +46.35 .. +54.95, recess depth 3.51
-  Thunderbolt/USB-C #2:                8.61 W x 2.77 H opening, y +61.24 .. +69.84, recess depth 3.51
-  MagSafe 3:                           11.06 W x 1.20 H opening, y +78.53 .. +89.59
-  3.5 mm headphone jack:               3.90 dia, right side x +152.3, y +82.10 .. +86.02
-  (port cluster recess depth behind face: 5.13 max)
+| Quantity | Value |
+|---|---|
+| Open-pose bounding box | 304.61 × 291.72 × 205.19 mm (W × D × H) |
+| Closed footprint (base case) | 304.61 × 215.29 mm |
+| Base case thickness (bottom slab) | 7.06 mm |
+| Closed height, Apple spec reference | 11.3 mm |
+| Closed size, Apple spec reference | 304.1 × 215.0 × 11.3 mm |
+| Mass, Apple spec reference | 1.24 kg |
+| Display, Apple spec reference | 13.6" Liquid Retina, 2560 × 1664, 16:10 |
 
-CAMERA
-  Notch assembly at lid top center:    x -1.42 .. +1.43, z +188.98 .. +191.66 (as modeled, tilted)
+## Lid / display stack (4 nested shells, open pose)
 
-MESH BUDGET
-  Mesh objects: 46   Vertices: 70,610   Triangles: 107,848   Textures: 20 PNG/JPG embedded in USDZ
+| Shell | Size (mm) | Z range |
+|---|---|---|
+| Outer lid shell | 304.60 × 81.26 × 203.17 | −5.45 … 197.72 |
+| Bezel / mid frame | 302.99 × 73.02 × 201.03 | −3.89 … 197.14 |
+| Display panel | 301.25 × 68.41 × 187.97 | 8.27 … 196.24 |
+| Cover glass | 290.78 × 64.66 × 177.69 | 13.63 … 191.32 |
+| Camera notch cluster | ≈2.85 × 1.74 × 2.68 | 188.98 … 191.66 (top centre) |
 
-CLEARANCE GUIDANCE (design around the machine)
-  Side clearance to port face:         keep >= 6 mm beyond x = +/-152.3 for cable bend radius
-  Rear clearance to hinge barrel:      keep >= 12 mm beyond y = +112.42 for lid sweep + heat
-  Front lip:                           deck front edge at y = -107.64; do not block trackpad reach (y -102.6 .. -22.3)
-  Lid sweep:                           lid travels from z +1.85 (closed) to z +197.72 (open as modeled); reserve a wedge of ~120 deg behind the hinge axis
-  Foot plane:                          product base must sit >= 7.47 below deck origin or raise the Mac on it
+## Hinge
+
+| Quantity | Value |
+|---|---|
+| Barrel length | 300.89 mm |
+| Barrel section | 4.12 × 10.60 mm |
+| Position | Y = 108.30 … 112.42, Z = −1.71 … 8.89 |
+
+## Deck
+
+| Quantity | Value |
+|---|---|
+| Keyboard well | 275.26 × 185.95 mm, Z = −6.56 … −5.66 |
+| Key field | 273.45 × 108.65 mm, Z = 0.49 … 1.95 |
+| Keycaps (top surface) | Z = 1.95 |
+| Trackpad | 128.53 × 80.30 mm, centred, Z = 1.04 … 1.75 |
+| Trackpad click plate | 9.38 × 9.38 mm outline at Y = 79.37 … 88.75 |
+| Power / Touch ID key | 16.53 × 16.02 mm at X = 123.52 … 133.40 |
+
+## Ports (left side, X ≈ −152; openings measured at the skin)
+
+| Port | Opening (mm) | Centre Y |
+|---|---|---|
+| Thunderbolt / USB-C #1 | 8.61 × 2.77 (recess depth 3.51) | +50.65 |
+| Thunderbolt / USB-C #2 | 8.61 × 2.77 (recess depth 3.51) | +65.54 |
+| MagSafe 3 | 11.06 × 1.20 | +84.06 |
+| 3.5 mm jack | right side cluster, X ≈ +151.8, Y = 78.53 … 89.59 | +84.06 |
+
+## Mesh budget
+
+46 mesh objects, 70,610 vertices, 107,848 triangles, PBR textures embedded
+(20 PNG/JPG maps inside the USDZ).
+
+## Files in this pack
+
+- `macbook-air-13in-midnight.usdz` — Apple original (source of truth)
+- `macbook-air-13in-midnight.glb` — glTF 2.0 binary, textures embedded, metres, Y-up
+- `macbook-air-13in-midnight.obj` + `.mtl` — universal fallback
+- `renders/view_{front,side,top,iso,back,bottom}.png` — 1600 × 1200 EEVEE stills
+- `macbook-air-13in-midnight-turntable.mp4` + `turntable_frames/f0001…f0180.png` — 360° spin, 30 fps
+- `model_stats.json` — machine-readable bbox/counts
+- `viewer.html` — local orbit viewer (three.js + GLTFLoader)

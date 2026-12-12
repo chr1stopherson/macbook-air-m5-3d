@@ -1,0 +1,22 @@
+{
+  "source": "macbook-air-13in-midnight.usdz (Apple, MacBook Air 13-inch M5)",
+  "units": "meters",
+  "bbox_min": [
+    -0.15231308341026306,
+    -0.10764357447624207,
+    -0.007471171207726002
+  ],
+  "bbox_max": [
+    0.15230165421962738,
+    0.18407250940799713,
+    0.1977199763059616
+  ],
+  "dimensions_mm": {
+    "width": 304.61472272872925,
+    "depth": 291.7160987854004,
+    "height": 205.19115030765533
+  },
+  "mesh_objects": 46,
+  "vertices": 70610,
+  "triangles": 107848
+}
